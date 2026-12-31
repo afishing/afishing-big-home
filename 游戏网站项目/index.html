@@ -1,77 +1,9 @@
-
-<div class="sp-slideshow">
-
-	<input id="button-1" type="radio" name="radio-set" class="sp-selector-1" checked="checked" />
-	<label for="button-1" class="button-label-1"></label>
-
-	<input id="button-2" type="radio" name="radio-set" class="sp-selector-2" />
-	<label for="button-2" class="button-label-2"></label>
-
-	<input id="button-3" type="radio" name="radio-set" class="sp-selector-3" />
-	<label for="button-3" class="button-label-3"></label>
-
-	<input id="button-4" type="radio" name="radio-set" class="sp-selector-4" />
-	<label for="button-4" class="button-label-4"></label>
-
-	<input id="button-5" type="radio" name="radio-set" class="sp-selector-5" />
-	<label for="button-5" class="button-label-5"></label>
-
-	<input id="button-6" type="radio" name="radio-set" class="sp-selector-6" />
-	<label for="button-6" class="button-label-6"></label>
-
-	<label for="button-1" class="sp-arrow sp-a1"></label>
-	<label for="button-2" class="sp-arrow sp-a2"></label>
-	<label for="button-3" class="sp-arrow sp-a3"></label>
-	<label for="button-4" class="sp-arrow sp-a4"></label>
-	<label for="button-5" class="sp-arrow sp-a5"></label>
-	<label for="button-6" class="sp-arrow sp-a6"></label>
-
-	<div class="sp-content">
-		<div class="sp-parallax-bg"></div>
-		<ul class="sp-slider clearfix">
-			<li>
-				<a href="https://afishing.me/游戏网站项目/水果忍者/index.html">
-				<img src="水果忍者/水果忍者运行截图.png" alt="image01" />
-				</a>
-			</li>
-			<li>
-				<a href="https://afishing.me/游戏网站项目/Chinese-chess/index.html">
-				<img src="Chinese-chess/QQ截图20230621142235.png" alt="image01" />
-				</a>
-			</li>
-			<li>
-					<a href="https://afishing.me/游戏网站项目/flappy/index.html">
-				<img src="flappy/运行截图.png" alt="image01" />
-				</a>
-			</li>
-			<li>
-	<a href="https://afishing.me/游戏网站项目/pcman/index.html">
-				<img src="pcman/QQ截图20230621115451.png" alt="image01" />
-				</a>
-			</li>
-			<li>
-	<a href="https://afishing.me/游戏网站项目/超级马里奥/index.html">
-				<img src="超级马里奥/马里奥运行截图.png" alt="image01" />
-				</a>
-			</li>
-			<li>
-	<a href="https://afishing.me/游戏网站项目/PVZ/index.html">
-				<img src="PVZ/images/coverBg.jpg" alt="image01" />
-				</a>
-			</li>
-		</ul>
-	</div>
-	<!-- sp-content -->
-
-</div>
-<!-- sp-slideshow -->
-
-<p class="note">
-	by afishing.me
-	<a href="https://afishing.me">http://afishing.me</a>
-</p>
-<div></div>
-</div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页游戏目录 · afishing.me</title>
 <style>
         /*@import url('normalize.css');*/
 /* General Demo Style */
@@ -221,7 +153,7 @@ a{
 	margin: 10px auto;
 	width: 80%;
 	max-width: 1000px;
-	min-width: 260px;
+	min-width: min(260px, calc(100% - 20px));
 	height: 460px;
 	border: 10px solid #fff;
 	border: 10px solid rgba(255,255,255,0.9);
@@ -229,32 +161,23 @@ a{
 }
 
 .sp-content {
-    background: #7d7f72 url(http://tympanus.net/Tutorials/CSS3FluidParallaxSlideshow/images/grid.png) repeat scroll 0 0;
+    background: #7d7f72;
 	position: relative;
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
 }
 
-.sp-parallax-bg {
-    background: url(img_1.png) repeat-x scroll 0 0;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    background-size: cover;
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
-}
+
 
 .sp-slideshow input {
     position: absolute;
 	bottom: 15px;
 	left: 50%;
-	width: 9px;
-	height: 9px;
+	width: 24px;
+	height: 24px;
+    margin-block: 0;
+    transform: translate(-6px, 6px);
 	z-index: 1001;
 	cursor: pointer;
     -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
@@ -286,21 +209,17 @@ a{
     background-color: rgba(255,255,255,0.9);
 }
 
-.sp-selector-1, .button-label-1 {
-    margin-left: -36px;
+.sp-slideshow input:focus-visible + label {
+    outline: 3px solid #142b58;
+    outline-offset: 3px;
 }
 
-.sp-selector-2, .button-label-2 {
-    margin-left: -18px;
-}
-
-.sp-selector-4, .button-label-4 {
-    margin-left: 18px;
-}
-
-.sp-selector-5, .button-label-5 {
-    margin-left: 36px;
-}
+.sp-selector-1, .button-label-1 { margin-left: -66px; }
+.sp-selector-2, .button-label-2 { margin-left: -42px; }
+.sp-selector-3, .button-label-3 { margin-left: -18px; }
+.sp-selector-4, .button-label-4 { margin-left: 6px; }
+.sp-selector-5, .button-label-5 { margin-left: 30px; }
+.sp-selector-6, .button-label-6 { margin-left: 54px; }
 
 .sp-arrow {
     position: absolute;
@@ -312,12 +231,24 @@ a{
 	opacity: 0.8;
 	cursor: pointer;
 	z-index: 1000;
-	background: transparent url(http://tympanus.net/Tutorials/CSS3FluidParallaxSlideshow/images/arrows.png) no-repeat;
+	background: rgba(0,0,0,.4);
+    border-radius: 6px;
 	-webkit-transition: opacity linear 0.3s;
     -moz-transition: opacity linear 0.3s;
     -o-transition: opacity linear 0.3s;
     -ms-transition: opacity linear 0.3s;
     transition: opacity linear 0.3s;
+}
+.sp-arrow::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 9px;
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid white;
+    border-right: 3px solid white;
+    transform: rotate(var(--angle));
 }
 .sp-arrow:hover{
 	opacity: 1;
@@ -328,18 +259,20 @@ a{
 .sp-selector-1:checked ~ .sp-arrow.sp-a2,
 .sp-selector-2:checked ~ .sp-arrow.sp-a3,
 .sp-selector-3:checked ~ .sp-arrow.sp-a4,
-.sp-selector-4:checked ~ .sp-arrow.sp-a5 {
+.sp-selector-4:checked ~ .sp-arrow.sp-a5,
+.sp-selector-5:checked ~ .sp-arrow.sp-a6 {
     right: 15px;
 	display: block;
-	background-position: top right;
+	--angle: 45deg;
 }
 .sp-selector-2:checked ~ .sp-arrow.sp-a1,
 .sp-selector-3:checked ~ .sp-arrow.sp-a2,
 .sp-selector-4:checked ~ .sp-arrow.sp-a3,
-.sp-selector-5:checked ~ .sp-arrow.sp-a4 {
+.sp-selector-5:checked ~ .sp-arrow.sp-a4,
+.sp-selector-6:checked ~ .sp-arrow.sp-a5 {
     left: 15px;
 	display: block;
-	background-position: top left;
+	--angle: -135deg;
 }
 
 .sp-slideshow input:checked ~ .sp-content {
@@ -350,13 +283,7 @@ a{
     transition: background-position linear 0.6s, background-color linear 0.8s;
 }
 
-.sp-slideshow input:checked ~ .sp-content .sp-parallax-bg {
-    -webkit-transition: background-position linear 0.7s;
-    -moz-transition: background-position linear 0.7s;
-    -o-transition: background-position linear 0.7s;
-    -ms-transition: background-position linear 0.7s;
-    transition: background-position linear 0.7s;
-}
+
 
 input.sp-selector-1:checked ~ .sp-content {
     background-position: 0 0;
@@ -383,30 +310,15 @@ input.sp-selector-5:checked ~ .sp-content {
 	background-color: #7d7f72;
 }
 
-input.sp-selector-1:checked ~ .sp-content .sp-parallax-bg {
-    background-position: 0 0;
-}
-
-input.sp-selector-2:checked ~ .sp-content .sp-parallax-bg {
-    background-position: -200px 0;
-}
-
-input.sp-selector-3:checked ~ .sp-content .sp-parallax-bg {
-    background-position: -400px 0;
-}
-
-input.sp-selector-4:checked ~ .sp-content .sp-parallax-bg {
-    background-position: -600px 0;
-}
-
-input.sp-selector-5:checked ~ .sp-content .sp-parallax-bg {
-    background-position: -800px 0;
+input.sp-selector-6:checked ~ .sp-content {
+    background-color: #687a72;
 }
 
 .sp-slider {
     position: relative;
 	left: 0;
-    width: 500%;
+    display: flex;
+    width: 100%;
 	height: 100%;
 	list-style: none;
     margin: 0;
@@ -420,7 +332,8 @@ input.sp-selector-5:checked ~ .sp-content .sp-parallax-bg {
 
 .sp-slider > li {
 	color: #fff;
-	width: 20%;
+	flex: 0 0 100%;
+    min-width: 0;
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
 	-o-box-sizing: border-box;
@@ -428,7 +341,7 @@ input.sp-selector-5:checked ~ .sp-content .sp-parallax-bg {
 	box-sizing: border-box;
 	height: 100%;
 	padding: 0 60px;
-    float: left;
+    visibility: hidden;
 	text-align: center;
 	opacity: 0.4;
     -webkit-transition: opacity ease-in 0.4s 0.8s;
@@ -469,11 +382,17 @@ input.sp-selector-5:checked ~ .sp-content .sp-slider {
     left: -400%;
 }
 
+input.sp-selector-6:checked ~ .sp-content .sp-slider {
+    left: -500%;
+}
+
 input.sp-selector-1:checked ~ .sp-content .sp-slider > li:first-child,
 input.sp-selector-2:checked ~ .sp-content .sp-slider > li:nth-child(2),
 input.sp-selector-3:checked ~ .sp-content .sp-slider > li:nth-child(3),
 input.sp-selector-4:checked ~ .sp-content .sp-slider > li:nth-child(4),
-input.sp-selector-5:checked ~ .sp-content .sp-slider > li:nth-child(5){
+input.sp-selector-5:checked ~ .sp-content .sp-slider > li:nth-child(5),
+input.sp-selector-6:checked ~ .sp-content .sp-slider > li:nth-child(6){
+    visibility: visible;
 	opacity: 1;
 }
 @media screen and (max-width: 840px){
@@ -488,5 +407,81 @@ input.sp-selector-5:checked ~ .sp-content .sp-slider > li:nth-child(5){
 @media screen and (max-width: 320px){
 	.sp-slideshow { height: 158px; }
 }
+@media (prefers-reduced-motion: reduce) {
+    .sp-slideshow * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="sp-slideshow" role="group" aria-label="选择游戏">
 
-        </style>
+	<input id="button-1" aria-label="水果忍者" type="radio" name="radio-set" class="sp-selector-1" checked="checked" />
+	<label for="button-1" class="button-label-1"></label>
+
+	<input id="button-2" aria-label="中国象棋" type="radio" name="radio-set" class="sp-selector-2" />
+	<label for="button-2" class="button-label-2"></label>
+
+	<input id="button-3" aria-label="飞翔的小鸟" type="radio" name="radio-set" class="sp-selector-3" />
+	<label for="button-3" class="button-label-3"></label>
+
+	<input id="button-4" aria-label="吃豆人" type="radio" name="radio-set" class="sp-selector-4" />
+	<label for="button-4" class="button-label-4"></label>
+
+	<input id="button-5" aria-label="超级马里奥" type="radio" name="radio-set" class="sp-selector-5" />
+	<label for="button-5" class="button-label-5"></label>
+
+	<input id="button-6" aria-label="植物大战僵尸" type="radio" name="radio-set" class="sp-selector-6" />
+	<label for="button-6" class="button-label-6"></label>
+
+	<label for="button-1" class="sp-arrow sp-a1"></label>
+	<label for="button-2" class="sp-arrow sp-a2"></label>
+	<label for="button-3" class="sp-arrow sp-a3"></label>
+	<label for="button-4" class="sp-arrow sp-a4"></label>
+	<label for="button-5" class="sp-arrow sp-a5"></label>
+	<label for="button-6" class="sp-arrow sp-a6"></label>
+
+	<div class="sp-content">
+		<ul class="sp-slider clearfix">
+			<li>
+				<a href="水果忍者/index.html">
+				<img src="水果忍者/水果忍者运行截图.png" alt="水果忍者" />
+				</a>
+			</li>
+			<li>
+				<a href="Chinese-chess/index.html">
+				<img src="Chinese-chess/QQ截图20230621142235.png" alt="中国象棋" />
+				</a>
+			</li>
+			<li>
+					<a href="flappy/index.html">
+				<img src="flappy/运行截图.png" alt="飞翔的小鸟" />
+				</a>
+			</li>
+			<li>
+	<a href="pcman/index.html">
+				<img src="pcman/QQ截图20230621115451.png" alt="吃豆人" />
+				</a>
+			</li>
+			<li>
+	<a href="超级马里奥/index.html">
+				<img src="超级马里奥/马里奥运行截图.png" alt="超级马里奥" />
+				</a>
+			</li>
+			<li>
+	<a href="PVZ/index.html">
+				<img src="PVZ/images/coverBg.jpg" alt="植物大战僵尸" />
+				</a>
+			</li>
+		</ul>
+	</div>
+	<!-- sp-content -->
+
+</div>
+<!-- sp-slideshow -->
+
+<p class="note">
+	by afishing.me
+	<a href="https://afishing.me">afishing.me</a>
+</p>
+</body>
+</html>
