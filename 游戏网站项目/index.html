@@ -410,6 +410,45 @@ input.sp-selector-6:checked ~ .sp-content .sp-slider > li:nth-child(6){
 @media (prefers-reduced-motion: reduce) {
     .sp-slideshow * { transition: none !important; }
 }
+.library {
+    box-sizing: border-box;
+    width: min(94%, 1020px);
+    margin: 20px auto;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #fff;
+    font: 15px/1.5 system-ui, sans-serif;
+}
+.library-row, .library nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.library-row + .library-row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e7ebf0;
+}
+.library strong { color: #233446; font-size: 17px; }
+.library span { color: #546272; font-size: 14px; }
+.library button, .library a {
+    margin: 0;
+    padding: 9px 14px;
+    border-radius: 8px;
+    box-shadow: none;
+    background: #edf2f7;
+    color: #244664;
+    font: inherit;
+}
+.library button { margin-left: auto; }
+.library [hidden] { display: none; }
+.library #favorite, .library button:hover, .library a:hover {
+    color: #fff;
+    background: #24537b;
+}
+.library #favorite[aria-pressed="true"] { background: #95500d; }
+.library :focus-visible { outline: 3px solid #24537b; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -478,6 +517,131 @@ input.sp-selector-6:checked ~ .sp-content .sp-slider > li:nth-child(6){
 
 </div>
 <!-- sp-slideshow -->
+
+<section class="library" hidden aria-label="我的游戏">
+    <div class="library-row">
+        <strong id="selected-game" aria-live="polite"></strong>
+        <span id="storage-note">仅保存在当前浏览器</span>
+        <button id="favorite" type="button" aria-pressed="false">☆ 收藏</button>
+    </div>
+    <div class="library-row">
+        <strong>我的收藏</strong>
+        <nav id="favorites" aria-label="收藏的游戏"></nav>
+    </div>
+    <div class="library-row">
+        <strong>最近打开</strong>
+        <nav id="recent" aria-label="最近打开的游戏"></nav>
+        <button id="clear-recent" type="button">清除记录</button>
+    </div>
+</section>
+
+<script>
+(() => {
+    const catalog = document.querySelector('.sp-slideshow');
+    const radios = Array.from(catalog.querySelectorAll('input[type="radio"]'));
+    const links = Array.from(catalog.querySelectorAll('.sp-slider a'));
+    const games = new Map(links.map(link => [link.getAttribute('href'), link.querySelector('img').alt]));
+    const library = document.querySelector('.library');
+    const favoriteButton = document.getElementById('favorite');
+    const clearButton = document.getElementById('clear-recent');
+    const storageKey = 'afishing.game-library.v1';
+    const currentGame = () => links[radios.findIndex(input => input.checked)].getAttribute('href');
+    let favorites = [];
+    let recent = [];
+    let memoryOnly = false;
+
+    function useMemory() {
+        memoryOnly = true;
+        document.getElementById('storage-note').textContent = '浏览器无法保存，仅在本页生效';
+    }
+
+    // 仅允许页面中已有的相对地址，忽略失效或被篡改的记录。
+    function knownGames(items) {
+        if (!Array.isArray(items)) return [];
+        return Array.from(new Set(items.filter(id => games.has(id))));
+    }
+
+    function restore() {
+        if (memoryOnly) return render();
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+            favorites = knownGames(saved.favorites);
+            recent = knownGames(saved.recent).slice(0, 3);
+        } catch (error) {
+            if (!(error instanceof SyntaxError)) useMemory();
+        }
+        render();
+    }
+
+    function save() {
+        if (memoryOnly) return;
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({ favorites, recent }));
+        } catch {
+            useMemory();
+        }
+    }
+
+    function shortcuts(id, items, placeholder) {
+        const nav = document.getElementById(id);
+        nav.replaceChildren();
+        if (!items.length) {
+            const empty = document.createElement('span');
+            empty.textContent = placeholder;
+            nav.append(empty);
+        }
+        items.forEach(item => {
+            const link = document.createElement('a');
+            link.href = item;
+            link.textContent = games.get(item);
+            nav.append(link);
+        });
+    }
+
+    function showSelection() {
+        const id = currentGame();
+        const selected = favorites.includes(id);
+        document.getElementById('selected-game').textContent = games.get(id);
+        favoriteButton.textContent = selected ? '★ 取消收藏' : '☆ 收藏';
+        favoriteButton.setAttribute('aria-pressed', String(selected));
+    }
+
+    function render() {
+        showSelection();
+        shortcuts('favorites', favorites, '选择上方游戏，点击收藏即可添加快捷入口');
+        shortcuts('recent', recent, '打开游戏后，最近三项会出现在这里');
+        clearButton.hidden = !recent.length;
+    }
+
+    favoriteButton.addEventListener('click', () => {
+        const id = currentGame();
+        favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [id, ...favorites];
+        save();
+        render();
+    });
+    clearButton.addEventListener('click', () => {
+        recent = [];
+        save();
+        render();
+    });
+    catalog.addEventListener('change', showSelection);
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        const id = link && link.getAttribute('href');
+        if (event.defaultPrevented || !games.has(id)) return;
+        recent = [id, ...recent.filter(item => item !== id)].slice(0, 3);
+        save();
+        // 等浏览器处理链接导航后再更新入口，兼容在新标签打开。
+        setTimeout(render, 0);
+    });
+    window.addEventListener('pageshow', restore);
+    window.addEventListener('storage', event => {
+        if (event.key === storageKey || event.key === null) restore();
+    });
+    restore();
+    library.hidden = false;
+})();
+</script>
 
 <p class="note">
 	by afishing.me
